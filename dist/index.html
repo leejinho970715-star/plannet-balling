@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://leejinho970715-star.github.io/plannet-balling/art/og-balling.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./art/icon.png" type="image/png">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=twenty">
   <title>Plannet Balling · 행성 볼링</title>
 </head>
 <body data-mode="intro">
@@ -44,6 +44,7 @@
       </section>
       <section class="planet-panel" aria-labelledby="planet-title">
         <div class="panel-top"><h2 id="planet-title">행성 공 선택</h2><span id="selected">지구</span></div>
+        <p class="throws">남은 투구 <strong id="throws-left">20 / 20</strong></p>
         <div id="planets" class="planets"></div>
       </section>
     </div>
@@ -52,10 +53,10 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <h2 id="guide-title">조작법</h2>
     <p>행성 공을 고르고 위치·방향·힘을 조절한 뒤 굴리기 버튼을 누르세요. 공마다 무게와 휘는 방향이 다릅니다. 핀은 줄마다 다른 속도로 좌우로 움직이니, 레인에 표시된 공의 경로와 핀이 만날 타이밍을 노리세요. PC에서는 ←/→로 위치를, A/D로 방향을, ↑/↓로 힘을 조절하고 스페이스바로 굴릴 수 있습니다.</p>
-    <p>10프레임 동안 투구합니다. 한 번에 10핀을 넘기면 스트라이크, 두 번 만에 넘기면 스페어로 기록됩니다. 10프레임에서 스트라이크나 스페어를 하면 보너스 투구가 주어집니다.</p>
+    <p>천체마다 두 번씩, 10프레임에 걸쳐 총 20번 굴립니다. 두 번 쓴 공은 선택할 수 없습니다. 스트라이크를 치면 핀이 다시 세워지고, 준비된 다음 투구를 이어갑니다. 쓰러뜨린 핀 하나가 1점입니다.</p>
     <form method="dialog"><button class="key primary" type="submit">닫기</button></form>
   </dialog>
   <dialog id="results" aria-labelledby="results-title"><h2 id="results-title">게임 종료</h2><p id="final-score"></p><form method="dialog"><button id="retry" class="key primary" type="submit">다시 시작</button></form></dialog>
-  <script type="module" src="./game.js?v=orbit"></script>
+  <script type="module" src="./game.js?v=twenty"></script>
 </body>
 </html>

@@ -36,6 +36,10 @@ kbd{font:11px var(--pixel);border:1px solid currentColor;border-radius:3px;paddi
 .planet[aria-pressed="true"]{border-color:var(--neon);color:var(--neon)}
 .planet img{width:100%;max-width:68px;height:57px;object-fit:contain}
 .planet:disabled{cursor:default;opacity:.65}
+.planet.used-up{opacity:.45}
+.planet small,.throws{color:var(--muted);font-size:.78rem}
+.throws{margin:0 12px 9px}
+.throws strong{color:var(--neon);font:inherit}
 .score-panel{margin-top:13px;padding:11px}.score-card{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));padding:0;margin:9px 0 0;gap:4px;list-style:none}
 .score-card li{display:grid;gap:4px;min-width:0;text-align:center;color:var(--muted);background:#181d39;border:1px solid #3a4770;padding:4px 1px;font:clamp(10px,2vw,16px)/1.1 var(--pixel)}.score-card li.active{border-color:var(--neon)}.score-card b{color:#eef1ff;white-space:nowrap;font-weight:400}
 dialog{width:min(520px,calc(100% - 22px));background:#222749;color:#eef2ff;border:1px solid #9b9fdb;border-radius:8px;padding:20px}dialog::backdrop{background:#10122ae0}dialog h2{margin:0;color:var(--neon);font:24px var(--pixel)}

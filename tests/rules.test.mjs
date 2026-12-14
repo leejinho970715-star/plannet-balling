@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { laneHalf, newMatch, launch, planets, simulate, recordRoll, scoreFrames } from '../dist/rules.mjs';
+import { laneHalf, newMatch, launch, planets, simulate, recordRoll, scoreFrames, totalThrows } from '../dist/rules.mjs';
 
-function bowl(match, position, aim) {
-  assert.ok(launch(match,{position,aim,power:.9,planet:planets[0]}));
+function bowl(match, position, aim, planet=planets[0]) {
+  assert.ok(launch(match,{position,aim,power:.9,planet}));
   for(let i=0;match.mode==='rolling'&&i<750;i+=1)simulate(match,1/120);
   return recordRoll(match);
 }
@@ -17,16 +17,43 @@ test('a straight throw knocks pins over while a gutter leaves all 10 standing',(
   assert.equal(gutter.roll,0);
 });
 
-test('standard bowling scores support bonuses and a perfect 300',()=>{
-  assert.equal(scoreFrames([...Array.from({length:9},()=>[10]),[10,10,10]]).reduce((a,b)=>a+b),300);
-  assert.deepEqual(scoreFrames([[8,2],[6,3],[10],[2,3]]),[16,9,15,5]);
+test('a fixed-length match counts each fallen pin once',()=>{
+  assert.deepEqual(scoreFrames([[8,2],[6,3],[10,4],[2,3],[]]),[10,9,14,5,0]);
 });
 
-test('ten open frames finish after twenty throws',()=>{
+test('ten frames finish after using all twenty planet throws, including gutters',()=>{
   const match=newMatch();
-  for(let i=0;i<20;i+=1)assert.equal(bowl(match,1.8,.14).finished,i===19);
+  for(let i=0;i<totalThrows;i+=1){
+    const result=bowl(match,1.8,.14,planets[Math.floor(i/2)]);
+    assert.equal(result.finished,i===totalThrows-1);
+  }
+  assert.ok(Object.values(match.remaining).every(count=>count===0));
   assert.equal(match.frames.length,10);
   assert.equal(match.mode,'finished');
+});
+
+test('a planet cannot roll a third time, and another planet remains available',()=>{
+  const match=newMatch();
+  bowl(match,1.8,.14);
+  bowl(match,1.8,.14);
+  assert.equal(launch(match,{position:0,aim:0,power:.9,planet:planets[0]}),false);
+  assert.equal(match.throwsLeft,18);
+  assert.equal(match.remaining.earth,0);
+  assert.equal(bowl(match,1.8,.14,planets[1]).roll,0);
+  assert.equal(match.remaining.jupiter,1);
+});
+
+test('a strike starts a fresh rack and keeps the second throw in the same frame',()=>{
+  const match=newMatch();
+  launch(match,{position:0,aim:0,power:.9,planet:planets[0]});
+  for(const pin of match.rack)pin.fallen=true;
+  match.mode='settled';
+  assert.equal(recordRoll(match).strike,true);
+  assert.equal(match.throwsLeft,19);
+  assert.deepEqual(match.frames,[[10]]);
+  assert.ok(match.rack.every(pin=>!pin.fallen));
+  bowl(match,1.8,.14);
+  assert.deepEqual(match.frames,[[10,0],[]]);
 });
 
 test('pin rows sway before and during a throw and stay inside the lane',()=>{

@@ -1,6 +1,7 @@
 export const laneHalf = 2.5;
 export const startZ = 13;
 export const endZ = -18;
+export const throwsPerPlanet = 2;
 const separation = .78;
 const rowSway = [
   { amplitude:.71, speed:1.75, phase:0 },
@@ -14,6 +15,7 @@ export const planets = [
   ['mercury','수성',.9], ['venus','금성',1.01], ['neptune','해왕성',1.09], ['pluto','명왕성',.81],
   ['saturn','토성',1.12], ['sun','태양',1.2],
 ].map(([id,name,mass],index) => ({id,name,mass,drift:[.83,-1.05,.95,-.75,.68,-.58,.80,-.91,1.04,-.81][index]}));
+export const totalThrows = planets.length * throwsPerPlanet;
 
 export function rack() {
   const pins = [];
@@ -27,7 +29,8 @@ export function rack() {
 }
 
 export function newMatch() {
-  const match={ frames:[[]], rack:rack(), ball:null, mode:'ready', knocked:0, swayTime:0 };
+  const remaining=Object.fromEntries(planets.map(({id})=>[id,throwsPerPlanet]));
+  const match={ frames:[[]], rack:rack(), ball:null, mode:'ready', knocked:0, swayTime:0, remaining, throwsLeft:totalThrows };
   movePins(match,0);
   return match;
 }
@@ -52,7 +55,9 @@ function knock(pin, vx, vz) {
 }
 
 export function launch(match, { position, aim, power, planet }) {
-  if (match.mode !== 'ready') return false;
+  if (match.mode !== 'ready' || !Object.hasOwn(match.remaining,planet.id) || match.remaining[planet.id] === 0) return false;
+  match.remaining[planet.id] -= 1;
+  match.throwsLeft -= 1;
   const speed = 7 + power * 14;
   match.ball = { x:position, z:startZ, vx:aim * speed, vz:-speed, gutter:false, time:0, mass:planet.mass, spin:0, curve:curve(planet,power) };
   match.mode = 'rolling';
@@ -110,21 +115,12 @@ export function recordRoll(match) {
   const roll = fallen - match.knocked;
   match.knocked = fallen;
   frame.push(roll);
-  const index = match.frames.length;
-  const complete = index < 10
-    ? frame[0] === 10 || frame.length === 2
-    : frame.length === 3 || (frame.length === 2 && frame[0] + frame[1] < 10);
-  let resetRack = false;
-  if (complete && index === 10) {
+  const complete = frame.length === 2;
+  if (match.throwsLeft === 0) {
     match.mode = 'finished';
   } else {
-    if (complete) {
-      match.frames.push([]);
-      resetRack = true;
-    } else if (index === 10 && fallen === 10) {
-      resetRack = true;
-    }
-    if (resetRack) {
+    if (complete) match.frames.push([]);
+    if (complete || fallen === 10) {
       match.rack = rack();
       match.knocked = 0;
       movePins(match,0);
@@ -132,16 +128,10 @@ export function recordRoll(match) {
     match.mode = 'ready';
   }
   match.ball = null;
-  return { roll, finished:match.mode === 'finished', strike:frame.length===1&&roll===10,
+  return { roll, finished:match.mode === 'finished', strike:roll===10,
     spare:frame.length===2&&frame[0]!==10&&frame[0]+frame[1]===10 };
 }
 
 export function scoreFrames(frames) {
-  return frames.map((frame,index) => {
-    if (index===9) return frame.reduce((sum,roll)=>sum+roll,0);
-    const ahead=frames.slice(index+1).flat();
-    if (frame[0]===10) return 10+(ahead[0]??0)+(ahead[1]??0);
-    const sum=(frame[0]??0)+(frame[1]??0);
-    return sum===10 ? sum+(ahead[0]??0) : sum;
-  });
+  return frames.map(frame=>frame.reduce((sum,roll)=>sum+roll,0));
 }

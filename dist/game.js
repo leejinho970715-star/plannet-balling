@@ -1,5 +1,5 @@
-import { launch, newMatch, planets, recordRoll, scoreFrames, simulate } from './rules.mjs?v=orbit';
-import { createRenderer, createFallback } from './render.js?v=orbit';
+import { launch, newMatch, planets, recordRoll, scoreFrames, simulate, throwsPerPlanet, totalThrows } from './rules.mjs?v=twenty';
+import { createRenderer, createFallback } from './render.js?v=twenty';
 import { createAudio } from './audio.js';
 
 const get=id=>document.getElementById(id);
@@ -34,9 +34,25 @@ function setMode(next){
   get('controls').hidden=mode==='intro';
   const disabled=mode==='playing'&&match.mode!=='ready';
   for(const input of inputs)input.disabled=disabled;
-  for(const button of choices.values())button.disabled=disabled;
-  get('roll').disabled=mode!=='playing'||disabled;
+  updatePlanetChoices(disabled);
+  get('roll').disabled=mode!=='playing'||disabled||match.remaining[setup.planet.id]===0;
   audio.play(mode==='playing');
+}
+
+function selectPlanet(planet){
+  setup.planet=planet;
+  get('selected').textContent=planet.name;
+  for(const [id,button] of choices)button.setAttribute('aria-pressed',String(id===planet.id));
+}
+
+function updatePlanetChoices(locked){
+  get('throws-left').textContent=`${match.throwsLeft} / ${totalThrows}`;
+  for(const [id,button] of choices){
+    const remaining=match.remaining[id];
+    button.disabled=locked||remaining===0;
+    button.classList.toggle('used-up',remaining===0);
+    button.querySelector('small').textContent=`${remaining} / ${throwsPerPlanet}회`;
+  }
 }
 
 function symbol(rolls,i){
@@ -56,7 +72,7 @@ function updateScore(){
   get('total').textContent=String(total).padStart(3,'0');
   get('score-card').innerHTML=Array.from({length:10},(_,index)=>{
     const rolls=match.frames[index]??[];
-    const shots=Array.from({length:index===9?3:2},(_,i)=>symbol(rolls,i)).join(' ');
+    const shots=Array.from({length:2},(_,i)=>symbol(rolls,i)).join(' ');
     return `<li class="${index===current-1?'active':''}"><span>${index+1}</span><b>${shots}</b><span>${rolls.length?scores[index]:'—'}</span></li>`;
   }).join('');
   return total;
@@ -91,9 +107,12 @@ function settle(){
   if(result.strike||result.spare)audio.fx('win');
   if(result.finished){
     setMode('finished');
-    get('final-score').textContent=`10프레임 최종 점수 ${score}점`;
+    get('final-score').textContent=`${totalThrows}회 투구 · 최종 점수 ${score}점`;
     get('results').showModal();
-  }else setMode('playing');
+  }else {
+    if(match.remaining[setup.planet.id]===0)selectPlanet(planets.find(planet=>match.remaining[planet.id]>0));
+    setMode('playing');
+  }
 }
 
 function loop(now){
@@ -118,12 +137,9 @@ for(const planet of planets){
   button.type='button';
   button.className='planet';
   button.setAttribute('aria-pressed',String(planet===setup.planet));
-  button.innerHTML=`<img src="${imagePath(planet.id)}" alt=""><span>${planet.name}</span>`;
+  button.innerHTML=`<img src="${imagePath(planet.id)}" alt=""><span>${planet.name}</span><small>${throwsPerPlanet} / ${throwsPerPlanet}회</small>`;
   button.addEventListener('click',()=>{
-    choices.get(setup.planet.id).setAttribute('aria-pressed','false');
-    setup.planet=planet;
-    button.setAttribute('aria-pressed','true');
-    get('selected').textContent=planet.name;
+    selectPlanet(planet);
     audio.fx('ui');
   });
   choices.set(planet.id,button);
