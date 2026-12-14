@@ -1,5 +1,5 @@
 import { launch, newMatch, planets, recordRoll, scoreFrames, simulate, throwsPerPlanet, totalThrows } from './rules.mjs?v=twenty';
-import { createRenderer, createFallback } from './render.js?v=twenty';
+import { createRenderer, createFallback } from './render.js?v=wide-lane';
 import { createAudio } from './audio.js';
 
 const get=id=>document.getElementById(id);
@@ -43,6 +43,12 @@ function selectPlanet(planet){
   setup.planet=planet;
   get('selected').textContent=planet.name;
   for(const [id,button] of choices)button.setAttribute('aria-pressed',String(id===planet.id));
+  const strip=get('planets');
+  const selected=choices.get(planet.id).getBoundingClientRect();
+  const visible=strip.getBoundingClientRect();
+  if(selected.left<visible.left||selected.right>visible.right){
+    strip.scrollLeft+=(selected.left+selected.right-visible.left-visible.right)/2;
+  }
 }
 
 function updatePlanetChoices(locked){

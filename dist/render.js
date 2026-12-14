@@ -66,7 +66,7 @@ export function createRenderer(host, images) {
       if (width!==w||height!==h) {
         w=width;h=height;
         camera.aspect=w/h;
-        camera.fov=w/h < 1.2 ? 49 : 42;
+        camera.fov=camera.aspect < 1.2 ? 49 : camera.aspect >= 1.9 ? 39 : 42;
         camera.updateProjectionMatrix();
         renderer.setSize(w,h,false);
       }
@@ -102,7 +102,8 @@ export function createFallback(host, images) {
   const ctx=canvas.getContext('2d');
   function projection(x,z) {
     const depth=(z+18)/35;
-    return {x: canvas.width*(.5 + x*(.033+depth*.104)),y:canvas.height*(.40+depth*.53),scale:canvas.width*(.060+depth*.117)};
+    const laneWidth=Math.min(canvas.width,canvas.height*1.55);
+    return {x:canvas.width*.5+laneWidth*x*(.033+depth*.104),y:canvas.height*(.40+depth*.53),scale:laneWidth*(.060+depth*.117)};
   }
   function model(image,x,z,size,angle=0) {
     const p=projection(x,z),w=p.scale*size;

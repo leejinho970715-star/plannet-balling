@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://leejinho970715-star.github.io/plannet-balling/art/og-balling.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./art/icon.png" type="image/png">
-  <link rel="stylesheet" href="./style.css?v=twenty">
+  <link rel="stylesheet" href="./style.css?v=wide-lane">
   <title>Plannet Balling · 행성 볼링</title>
 </head>
 <body data-mode="intro">
@@ -43,9 +43,12 @@
         </section>
       </section>
       <section class="planet-panel" aria-labelledby="planet-title">
-        <div class="panel-top"><h2 id="planet-title">행성 공 선택</h2><span id="selected">지구</span></div>
-        <p class="throws">남은 투구 <strong id="throws-left">20 / 20</strong></p>
-        <div id="planets" class="planets"></div>
+        <div class="panel-top">
+          <h2 id="planet-title">행성 공 선택</h2>
+          <span id="selected">지구</span>
+          <p class="throws">남은 투구 <strong id="throws-left">20 / 20</strong></p>
+        </div>
+        <div id="planets" class="planets" role="group" aria-labelledby="planet-title"></div>
       </section>
     </div>
     <section class="score-panel" aria-labelledby="score-title"><h2 id="score-title">스코어카드</h2><ol id="score-card" class="score-card"></ol></section>
@@ -57,6 +60,6 @@
     <form method="dialog"><button class="key primary" type="submit">닫기</button></form>
   </dialog>
   <dialog id="results" aria-labelledby="results-title"><h2 id="results-title">게임 종료</h2><p id="final-score"></p><form method="dialog"><button id="retry" class="key primary" type="submit">다시 시작</button></form></dialog>
-  <script type="module" src="./game.js?v=twenty"></script>
+  <script type="module" src="./game.js?v=wide-lane"></script>
 </body>
 </html>
