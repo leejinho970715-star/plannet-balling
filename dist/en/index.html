@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10132b">
+  <meta name="description" content="Roll ten planet balls into meteorite pins in this 3D space bowling arcade.">
+  <meta property="og:title" content="Plannet Balling · Planet Bowling">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leejinho970715-star.github.io/plannet-balling/en/">
+  <meta property="og:description" content="Pick a ball from Earth to the Sun and aim for a strike in space.">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/plannet-balling/art/og-balling.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./art/icon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css?v=wide-lane">
+  <title>Plannet Balling · Planet Bowling</title>
+<style data-locales>.language-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left));position:relative;z-index:30;color:#fff;background:#19162a;font:14px system-ui,sans-serif}.language-menu a{color:inherit;padding:5px 10px;text-decoration:none;border:1px solid #777187;border-radius:4px;white-space:nowrap}.language-menu [aria-current]{border-color:#aef2dc;color:#aef2dc}.language-menu a:focus-visible{outline:2px solid #fff}#game>.language-menu{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#19162adf}#game:has(>#intro[hidden])>.language-menu{display:none} body:has(>#game)>.language-menu{display:none}</style></head>
+<body data-mode="intro"><nav class="language-menu" aria-label="Language"><a href="./" lang="ko" hreflang="ko">한국어</a><a href="./en/" lang="en" hreflang="en" aria-current="page">English</a><a href="./ja/" lang="ja" hreflang="ja">日本語</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="./en/"><img width="38" height="38" src="./art/icon.png" alt=""><span>Plannet Balling</span></a>
+      <div class="utilities"><button id="guide-button" class="key" type="button">Controls</button><button id="sound" class="key" type="button" aria-pressed="false">Sound on</button></div>
+    </header>
+    <div class="game">
+      <section class="lane-panel" aria-label="Space bowling lane">
+        <div class="hud">
+          <div><span>Frame</span><strong id="frame">01 / 10</strong></div>
+          <div><span>Throw</span><strong id="attempt">1</strong></div>
+          <div><span>Total</span><strong id="total">000</strong></div>
+        </div>
+        <div id="viewport" class="viewport">
+          <div id="scene" class="scene" role="img" aria-label="Space bowling lane with ten meteorite pins"></div>
+          <p id="feedback" role="status" class="feedback" hidden></p>
+          <section id="intro" class="overlay">
+            <div class="intro-card"><p>3D Space bowling</p><h1>Plannet<br><em>Balling</em></h1><p>Time your shot to knock down the moving meteorite pins.</p><button id="start" class="key primary" type="button" disabled>Loading</button><p id="boot-error" role="alert" hidden></p></div>
+          </section>
+        </div>
+        <section id="controls" class="controls" aria-label="Throw controls" hidden>
+          <label for="position">Position <input id="position" type="range" min="-18" max="18" value="0"><output id="position-value">Center</output></label>
+          <label for="aim">Direction <input id="aim" type="range" min="-14" max="14" value="0"><output id="aim-value">Straight</output></label>
+          <label for="power">Power <input id="power" type="range" min="20" max="100" value="76"><output id="power-value">76%</output></label>
+          <button id="roll" class="key primary" type="button">Roll <kbd>SPACE</kbd></button>
+        </section>
+      </section>
+      <section class="planet-panel" aria-labelledby="planet-title">
+        <div class="panel-top">
+          <h2 id="planet-title">Pick a planet</h2>
+          <span id="selected">Earth</span>
+          <p class="throws">Throws left <strong id="throws-left">20 / 20</strong></p>
+        </div>
+        <div id="planets" class="planets" role="group" aria-labelledby="planet-title"></div>
+      </section>
+    </div>
+    <section class="score-panel" aria-labelledby="score-title"><h2 id="score-title">Scorecard</h2><ol id="score-card" class="score-card"></ol></section>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Controls</h2>
+    <p>Pick a planet and set position, direction and power. Balls have different weights and curves. Pins move at different speeds by row. Time the roll using the dotted path. PC users can use ←/→ for position, A/D for direction, ↑/↓ for power, and Space to roll.</p>
+    <p>Roll each planet twice for 20 throws over ten frames. Used balls lock after two throws. A strike resets the rack. Each pin is one point.</p>
+    <form method="dialog"><button class="key primary" type="submit">Close</button></form>
+  </dialog>
+  <dialog id="results" aria-labelledby="results-title"><h2 id="results-title">Game complete</h2><p id="final-score"></p><form method="dialog"><button id="retry" class="key primary" type="submit">Play again</button></form></dialog>
+  <script type="module" src="./en/game.js?v=wide-lane"></script>
+</body>
+</html>

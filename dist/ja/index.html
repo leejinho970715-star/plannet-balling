@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10132b">
+  <meta name="description" content="10種類の惑星ボールで隕石ピンを倒す 3D 宇宙ボウリングゲーム.">
+  <meta property="og:title" content="Plannet Balling · 惑星ボウリング">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leejinho970715-star.github.io/plannet-balling/ja/">
+  <meta property="og:description" content="地球から太陽まで、好きな天体で宇宙のストライクに挑戦.">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/plannet-balling/art/og-balling.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./art/icon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css?v=wide-lane">
+  <title>Plannet Balling · 惑星ボウリング</title>
+<style data-locales>.language-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left));position:relative;z-index:30;color:#fff;background:#19162a;font:14px system-ui,sans-serif}.language-menu a{color:inherit;padding:5px 10px;text-decoration:none;border:1px solid #777187;border-radius:4px;white-space:nowrap}.language-menu [aria-current]{border-color:#aef2dc;color:#aef2dc}.language-menu a:focus-visible{outline:2px solid #fff}#game>.language-menu{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#19162adf}#game:has(>#intro[hidden])>.language-menu{display:none} body:has(>#game)>.language-menu{display:none}</style></head>
+<body data-mode="intro"><nav class="language-menu" aria-label="Language"><a href="./" lang="ko" hreflang="ko">한국어</a><a href="./en/" lang="en" hreflang="en">English</a><a href="./ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="./ja/"><img width="38" height="38" src="./art/icon.png" alt=""><span>Plannet Balling</span></a>
+      <div class="utilities"><button id="guide-button" class="key" type="button">操作方法</button><button id="sound" class="key" type="button" aria-pressed="false">音あり</button></div>
+    </header>
+    <div class="game">
+      <section class="lane-panel" aria-label="宇宙ボウリングレーン">
+        <div class="hud">
+          <div><span>フレーム</span><strong id="frame">01 / 10</strong></div>
+          <div><span>投球</span><strong id="attempt">1</strong></div>
+          <div><span>合計</span><strong id="total">000</strong></div>
+        </div>
+        <div id="viewport" class="viewport">
+          <div id="scene" class="scene" role="img" aria-label="隕石ピンが10本並ぶ宇宙レーン"></div>
+          <p id="feedback" role="status" class="feedback" hidden></p>
+          <section id="intro" class="overlay">
+            <div class="intro-card"><p>3D 宇宙ボウリング</p><h1>Plannet<br><em>Balling</em></h1><p>タイミングを合わせて左右に動く隕石ピンを倒そう.</p><button id="start" class="key primary" type="button" disabled>読み込み中</button><p id="boot-error" role="alert" hidden></p></div>
+          </section>
+        </div>
+        <section id="controls" class="controls" aria-label="投球操作" hidden>
+          <label for="position">位置 <input id="position" type="range" min="-18" max="18" value="0"><output id="position-value">中央</output></label>
+          <label for="aim">方向 <input id="aim" type="range" min="-14" max="14" value="0"><output id="aim-value">直進</output></label>
+          <label for="power">強さ <input id="power" type="range" min="20" max="100" value="76"><output id="power-value">76%</output></label>
+          <button id="roll" class="key primary" type="button">投げる <kbd>SPACE</kbd></button>
+        </section>
+      </section>
+      <section class="planet-panel" aria-labelledby="planet-title">
+        <div class="panel-top">
+          <h2 id="planet-title">惑星選択</h2>
+          <span id="selected">地球</span>
+          <p class="throws">残り投球 <strong id="throws-left">20 / 20</strong></p>
+        </div>
+        <div id="planets" class="planets" role="group" aria-labelledby="planet-title"></div>
+      </section>
+    </div>
+    <section class="score-panel" aria-labelledby="score-title"><h2 id="score-title">スコアカード</h2><ol id="score-card" class="score-card"></ol></section>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">操作方法</h2>
+    <p>惑星を選び、位置・方向・強さを調節。重さや曲がりは惑星ごとに異なります。列ごとに左右へ動くピンを見て、軌道が重なる瞬間を狙おう. PCでは ←/→で位置, A/Dで方向, ↑/↓で強さ、Spaceで投球.</p>
+    <p>各天体2回、10フレームで計20投。2回使った球は選べません。ストライクでピンが立ち直ります。ピン1本で1点.</p>
+    <form method="dialog"><button class="key primary" type="submit">閉じる</button></form>
+  </dialog>
+  <dialog id="results" aria-labelledby="results-title"><h2 id="results-title">ゲーム終了</h2><p id="final-score"></p><form method="dialog"><button id="retry" class="key primary" type="submit">もう一度</button></form></dialog>
+  <script type="module" src="./ja/game.js?v=wide-lane"></script>
+</body>
+</html>
