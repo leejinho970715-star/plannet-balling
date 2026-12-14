@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10132b">
+  <meta name="description" content="행성 공 열 가지를 굴려 운석 핀을 쓰러뜨리는 3D 우주 볼링 게임.">
+  <meta property="og:title" content="Plannet Balling · 행성 볼링">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leejinho970715-star.github.io/plannet-balling/">
+  <meta property="og:description" content="지구부터 태양까지, 행성 공을 골라 우주 볼링에서 스트라이크에 도전하세요.">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/plannet-balling/art/og-balling.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./art/icon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Plannet Balling · 행성 볼링</title>
+</head>
+<body data-mode="intro">
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="./"><img width="38" height="38" src="./art/icon.png" alt=""><span>Plannet Balling</span></a>
+      <div class="utilities"><button id="guide-button" class="key" type="button">조작법</button><button id="sound" class="key" type="button" aria-pressed="false">소리 켜짐</button></div>
+    </header>
+    <div class="game">
+      <section class="lane-panel" aria-label="우주 볼링 레인">
+        <div class="hud">
+          <div><span>프레임</span><strong id="frame">01 / 10</strong></div>
+          <div><span>이번 투구</span><strong id="attempt">1</strong></div>
+          <div><span>총점</span><strong id="total">000</strong></div>
+        </div>
+        <div id="viewport" class="viewport">
+          <div id="scene" class="scene" role="img" aria-label="우주 볼링 레인과 열 개의 운석 핀"></div>
+          <p id="feedback" role="status" class="feedback" hidden></p>
+          <section id="intro" class="overlay">
+            <div class="intro-card"><p>3D 우주 볼링</p><h1>Plannet<br><em>Balling</em></h1><p>행성 공을 굴려 운석 핀을 쓰러뜨리세요.</p><button id="start" class="key primary" type="button" disabled>로딩 중</button><p id="boot-error" role="alert" hidden></p></div>
+          </section>
+        </div>
+        <section id="controls" class="controls" aria-label="투구 조작" hidden>
+          <label for="position">위치 <input id="position" type="range" min="-18" max="18" value="0"><output id="position-value">중앙</output></label>
+          <label for="aim">방향 <input id="aim" type="range" min="-14" max="14" value="0"><output id="aim-value">직진</output></label>
+          <label for="power">힘 <input id="power" type="range" min="20" max="100" value="76"><output id="power-value">76%</output></label>
+          <button id="roll" class="key primary" type="button">굴리기 <kbd>SPACE</kbd></button>
+        </section>
+      </section>
+      <section class="planet-panel" aria-labelledby="planet-title">
+        <div class="panel-top"><h2 id="planet-title">행성 공 선택</h2><span id="selected">지구</span></div>
+        <div id="planets" class="planets"></div>
+      </section>
+    </div>
+    <section class="score-panel" aria-labelledby="score-title"><h2 id="score-title">스코어카드</h2><ol id="score-card" class="score-card"></ol></section>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">조작법</h2>
+    <p>행성 공을 고르고 위치·방향·힘을 조절한 뒤 굴리기 버튼을 누르세요. 공마다 무게와 휘는 방향이 다릅니다. 레인의 점선으로 예상 경로를 확인하세요. PC에서는 ←/→로 위치를, A/D로 방향을, ↑/↓로 힘을 조절하고 스페이스바로 굴릴 수 있습니다.</p>
+    <p>10프레임 동안 투구합니다. 한 번에 10핀을 넘기면 스트라이크, 두 번 만에 넘기면 스페어로 기록됩니다. 10프레임에서 스트라이크나 스페어를 하면 보너스 투구가 주어집니다.</p>
+    <form method="dialog"><button class="key primary" type="submit">닫기</button></form>
+  </dialog>
+  <dialog id="results" aria-labelledby="results-title"><h2 id="results-title">게임 종료</h2><p id="final-score"></p><form method="dialog"><button id="retry" class="key primary" type="submit">다시 시작</button></form></dialog>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
