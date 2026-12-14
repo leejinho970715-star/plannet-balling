@@ -32,7 +32,7 @@
           <div id="scene" class="scene" role="img" aria-label="우주 볼링 레인과 열 개의 운석 핀"></div>
           <p id="feedback" role="status" class="feedback" hidden></p>
           <section id="intro" class="overlay">
-            <div class="intro-card"><p>3D 우주 볼링</p><h1>Plannet<br><em>Balling</em></h1><p>행성 공을 굴려 운석 핀을 쓰러뜨리세요.</p><button id="start" class="key primary" type="button" disabled>로딩 중</button><p id="boot-error" role="alert" hidden></p></div>
+            <div class="intro-card"><p>3D 우주 볼링</p><h1>Plannet<br><em>Balling</em></h1><p>타이밍을 맞춰 좌우로 움직이는 운석 핀을 쓰러뜨리세요.</p><button id="start" class="key primary" type="button" disabled>로딩 중</button><p id="boot-error" role="alert" hidden></p></div>
           </section>
         </div>
         <section id="controls" class="controls" aria-label="투구 조작" hidden>
@@ -51,11 +51,11 @@
   </main>
   <dialog id="guide" aria-labelledby="guide-title">
     <h2 id="guide-title">조작법</h2>
-    <p>행성 공을 고르고 위치·방향·힘을 조절한 뒤 굴리기 버튼을 누르세요. 공마다 무게와 휘는 방향이 다릅니다. 레인의 점선으로 예상 경로를 확인하세요. PC에서는 ←/→로 위치를, A/D로 방향을, ↑/↓로 힘을 조절하고 스페이스바로 굴릴 수 있습니다.</p>
+    <p>행성 공을 고르고 위치·방향·힘을 조절한 뒤 굴리기 버튼을 누르세요. 공마다 무게와 휘는 방향이 다릅니다. 핀은 줄마다 다른 속도로 좌우로 움직이니, 레인에 표시된 공의 경로와 핀이 만날 타이밍을 노리세요. PC에서는 ←/→로 위치를, A/D로 방향을, ↑/↓로 힘을 조절하고 스페이스바로 굴릴 수 있습니다.</p>
     <p>10프레임 동안 투구합니다. 한 번에 10핀을 넘기면 스트라이크, 두 번 만에 넘기면 스페어로 기록됩니다. 10프레임에서 스트라이크나 스페어를 하면 보너스 투구가 주어집니다.</p>
     <form method="dialog"><button class="key primary" type="submit">닫기</button></form>
   </dialog>
   <dialog id="results" aria-labelledby="results-title"><h2 id="results-title">게임 종료</h2><p id="final-score"></p><form method="dialog"><button id="retry" class="key primary" type="submit">다시 시작</button></form></dialog>
-  <script type="module" src="./game.js"></script>
+  <script type="module" src="./game.js?v=orbit"></script>
 </body>
 </html>

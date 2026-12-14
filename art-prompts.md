@@ -1,6 +1,10 @@
 # ImageGen prompts
 
-Used the built-in ImageGen tool. The generated planet boards were exported as ten individual ball images. The six inner-board spheres were cropped to circular transparency; the icon is a resize of the Earth asset.
+Used the built-in ImageGen tool. The generated planet boards were exported as ten individual ball images. The six inner-board spheres were cropped to circular transparency; the icon is a resize of the Earth asset. The natural outer-board revision supersedes the initial outer board.
+
+## Natural outer-planet revision
+
+Generate a photorealistic astronomy sprite atlas. Exactly four independent, naturally spherical astronomical bodies in a precisely aligned 2 by 2 grid. Top-left Jupiter, top-right Neptune, bottom-left Pluto, bottom-right Saturn including fully visible elliptical rings. REFERENCE STYLE: natural telescope and NASA probe disk imagery. Real clouds, mineral ice and subtle directional lighting, natural colors. Each object fills around 80 percent of its own quadrant including Saturn's rings, with wide empty transparent gutters; equal cell dimensions, object silhouettes entirely contained. All planetary surfaces MUST be uninterrupted natural terrain and cloud patterns. Do NOT show manufactured objects, finger holes, circular insets, large pitch-black spots, brand marks, reflections shaped like holes, or any bowling themed details. Jupiter has a small realistic crimson gas storm, Neptune diffuse rich blue atmosphere, Pluto a light heart-shaped plain, Saturn pale gold bands and its thin continuous rings. No labels, no stars, no decoration, no visible background at all; true transparent alpha. 1:1 composition.
 
 ## planets-inner
 

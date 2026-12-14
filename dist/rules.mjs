@@ -2,6 +2,12 @@ export const laneHalf = 2.5;
 export const startZ = 13;
 export const endZ = -18;
 const separation = .78;
+const rowSway = [
+  { amplitude:.71, speed:1.75, phase:0 },
+  { amplitude:.58, speed:1.91, phase:Math.PI },
+  { amplitude:.66, speed:1.62, phase:.52 },
+  { amplitude:.73, speed:1.81, phase:Math.PI + .6 },
+];
 
 export const planets = [
   ['earth','지구',1], ['jupiter','목성',1.16], ['moon','달',.86], ['mars','화성',1.03],
@@ -13,14 +19,25 @@ export function rack() {
   const pins = [];
   for (let row = 0; row < 4; row += 1) {
     for (let i = 0; i <= row; i += 1) {
-      pins.push({ x:(i-row/2)*separation, z:-9-row*.73, vx:0, vz:0, fallen:false, tilt:0, angle:0 });
+      const baseX=(i-row/2)*separation;
+      pins.push({ baseX, row, x:baseX, z:-9-row*.73, vx:0, vz:0, fallen:false, tilt:0, angle:0 });
     }
   }
   return pins;
 }
 
 export function newMatch() {
-  return { frames:[[]], rack:rack(), ball:null, mode:'ready', knocked:0 };
+  const match={ frames:[[]], rack:rack(), ball:null, mode:'ready', knocked:0, swayTime:0 };
+  movePins(match,0);
+  return match;
+}
+
+function movePins(match,dt) {
+  match.swayTime += dt;
+  const offsets=rowSway.map(({amplitude,speed,phase})=>amplitude*Math.sin(match.swayTime*speed+phase));
+  for (const pin of match.rack) {
+    if (!pin.fallen) pin.x=pin.baseX+offsets[pin.row];
+  }
 }
 
 export function curve(planet,power) {
@@ -43,6 +60,7 @@ export function launch(match, { position, aim, power, planet }) {
 }
 
 export function simulate(match, dt) {
+  if (match.mode === 'ready' || match.mode === 'rolling') movePins(match,dt);
   if (match.mode !== 'rolling') return 0;
   const ball = match.ball;
   const before = match.rack.filter(pin => pin.fallen).length;
@@ -109,6 +127,7 @@ export function recordRoll(match) {
     if (resetRack) {
       match.rack = rack();
       match.knocked = 0;
+      movePins(match,0);
     }
     match.mode = 'ready';
   }

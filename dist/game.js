@@ -1,10 +1,12 @@
-import { launch, newMatch, planets, recordRoll, scoreFrames, simulate } from './rules.mjs';
-import { createRenderer, createFallback } from './render.js';
+import { launch, newMatch, planets, recordRoll, scoreFrames, simulate } from './rules.mjs?v=orbit';
+import { createRenderer, createFallback } from './render.js?v=orbit';
 import { createAudio } from './audio.js';
 
 const get=id=>document.getElementById(id);
 const audio=createAudio();
 const setup={position:0,aim:0,power:.76,planet:planets[0]};
+const naturalArt=new Set(['jupiter','neptune','pluto','saturn']);
+const imagePath=id=>`./art/${id}${naturalArt.has(id)?'-natural':''}.png`;
 const inputs=['position','aim','power'].map(get);
 const choices=new Map();
 let match=newMatch();
@@ -63,6 +65,7 @@ function updateScore(){
 function play(){
   if(!renderer)return;
   match=newMatch();
+  accumulator=0;
   get('feedback').hidden=true;
   audio.unlock();
   audio.fx('ui');
@@ -96,10 +99,10 @@ function settle(){
 function loop(now){
   const dt=previous?Math.min(.12,(now-previous)/1000):0;
   previous=now;
-  if(mode==='playing'&&match.mode==='rolling'&&!get('guide').open){
+  if(mode==='playing'&&!get('guide').open&&!document.hidden){
     accumulator+=dt;
     let knocked=0;
-    while(accumulator>=step&&match.mode==='rolling'){
+    while(accumulator>=step&&match.mode!=='settled'){
       accumulator-=step;
       knocked+=simulate(match,step);
     }
@@ -115,7 +118,7 @@ for(const planet of planets){
   button.type='button';
   button.className='planet';
   button.setAttribute('aria-pressed',String(planet===setup.planet));
-  button.innerHTML=`<img src="./art/${planet.id}.png" alt=""><span>${planet.name}</span>`;
+  button.innerHTML=`<img src="${imagePath(planet.id)}" alt=""><span>${planet.name}</span>`;
   button.addEventListener('click',()=>{
     choices.get(setup.planet.id).setAttribute('aria-pressed','false');
     setup.planet=planet;
@@ -158,7 +161,7 @@ try{
   const images={};
   await Promise.all(['pin',...planets.map(planet=>planet.id)].map(async id=>{
     const image=new Image();
-    image.src=`./art/${id}.png`;
+    image.src=imagePath(id);
     await image.decode();
     images[id]=image;
   }));

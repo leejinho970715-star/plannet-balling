@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import { curve, laneHalf, planets, startZ } from './rules.mjs';
+import { curve, laneHalf, planets, startZ } from './rules.mjs?v=orbit';
 
 function predictedX(setup, distance) {
   const time=distance/(7+setup.power*14);
