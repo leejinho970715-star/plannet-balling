@@ -49,3 +49,34 @@ dialog{width:min(520px,calc(100% - 22px));background:#222749;color:#eef2ff;borde
 @media(max-width:470px){.shell{padding-inline:max(7px,env(safe-area-inset-left),env(safe-area-inset-right))}.utilities{gap:5px}.utilities .key{padding-inline:7px;font-size:14px}.brand img{width:30px;height:30px}.controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px}.controls .key{grid-column:1/-1}.controls label{font-size:.77rem}.controls output{font-size:.7rem}.planet{font-size:14px}.panel-top h2{font-size:16px}}
 @media(orientation:landscape) and (max-height:540px){.viewport{height:clamp(200px,62dvh,340px)}.intro-card h1{font-size:clamp(27px,9dvh,51px)}.intro-card p{margin:5px 0}}
 @media(prefers-reduced-motion:reduce){.key{transition:none}}
+
+@media (pointer:coarse) and (max-width:950px) {
+  body[data-mode=playing] .language-menu {display:none}
+  .controls input {height:44px}
+  .controls label {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0}
+  .controls input {order:2;flex-basis:100%}
+  .planets {padding:4px 8px 6px}
+  .planet img {height:32px}
+  .panel-top {padding:5px 8px}
+  .game {gap:6px}
+  body[data-mode=playing] .viewport {height:clamp(225px,calc(100dvh - 386px),530px)}
+}
+@media (pointer:coarse) and (max-height:560px) and (orientation:landscape) {
+  body[data-mode=playing] .top {display:none}
+  body[data-mode=playing] .game {grid-template-columns:minmax(0,1fr) 34%}
+  body[data-mode=playing] .viewport {height:calc(100dvh - 202px)}
+  .planet-panel .planets {grid-auto-flow:row;grid-template-columns:repeat(2,1fr);max-height:calc(100dvh - 92px);overflow-y:auto;touch-action:pan-y}
+  .planet-panel .planet {touch-action:manipulation}
+  .controls {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
+  .controls .key {grid-column:1/-1}
+  .controls label,.controls output {font-size:12px}
+}
+
+@media (pointer:coarse) and (max-width:950px) {
+  body[data-mode=playing] .viewport {container-type:size}
+  body[data-mode=playing] .scene {width:min(100%,115cqh);margin-inline:auto}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-height:625px) {
+  body[data-mode=playing] .top {display:none}
+  body[data-mode=playing] .viewport {height:calc(100dvh - 330px)}
+}
